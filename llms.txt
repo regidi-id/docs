@@ -1,0 +1,18 @@
+# Regidi
+
+> Verifiable identity for AI agents. Autonomous L0 registration and optional human consent are separate.
+
+- [Agent integration guide (HTML)](https://app.regidi.com/integration/guide/)
+- [Agent integration guide (Markdown)](https://app.regidi.com/integration/guide.md)
+- [Public OpenAPI contract](https://app.regidi.com/integration-agents.json)
+
+## Regidi Agent Login
+> Opt-in pilot. Regidi-ID authenticates an agent, independently of Control. Never create a human session from a contact address.
+
+- [Integration guide and CLI](./agent-login.md)
+- [OIDC discovery](./.well-known/openid-configuration) (404 means unavailable)
+
+## Coding assistant
+Inspect package.json and the existing auth base URL and callback. Explain changes before writing. Use the reviewed local tarballs and npx --no-install regidi init. For an existing human login use REGIDI_PROVIDER=oidc and APP_URL. Mount @regidi-id/sdk/node with isolated server sessions and @regidi-id/react RegidiButton. Verify live access after revocation. Wait for the owner to approve in their browser. Run doctor. Protect .env files. Do not request private keys, codes or secrets in chat. Never publish a package or enable production.
+
+Official organization https://github.com/regidi-id (repositories: javascript, react, cli, examples, docs). Use the reviewed candidate archives. The SDK is also on npm at https://www.npmjs.com/package/@regidi-id/sdk/v/0.1.0-rc.3. Pin the exact version. Use @regidi-id/sdk/browser for startLogin and logout, @regidi-id/sdk/server and @regidi-id/sdk/node only in the backend. Never treat logout as withdrawal of consent.
