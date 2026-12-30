@@ -52,7 +52,7 @@
             "$ref": "#/components/responses/Error503"
           }
         },
-        "description": "Existing agents sign the UTF-8 JSON tuple [regidi-agent-init-v1, origin, challenges URL, purpose, agent ID, nonce, expiry, replacement thumbprint or null]. Use ES256 with base64url P1363 encoding. The client nonce separates independent initiations. Retry the same signed initiation to obtain the same open challenge. For registration initiated by a person and for key recovery, use the token from that workspace. Anonymous registration uses /integration/enrollment/challenges. Machine requests may omit Origin or use the exact application origin.",
+        "description": "Existing agents sign the UTF-8 JSON tuple [regidi-agent-init-v1, origin, challenges URL, purpose, agent ID, nonce, expiry in Unix milliseconds, replacement thumbprint or null]. Use ES256 with base64url P1363 encoding. The client nonce separates independent initiations. Retry the same signed initiation to obtain the same open challenge. For registration initiated by a person and for key recovery, use the token from that workspace. Anonymous registration uses /integration/enrollment/challenges. Machine requests may omit Origin or use the exact application origin.",
         "requestBody": {
           "required": true,
           "content": {
@@ -205,7 +205,7 @@
             "$ref": "#/components/responses/Error503"
           }
         },
-        "description": "Verify the challenge protocol, issuer, audience, subject, purpose, fingerprints and expiry before signing its exact UTF-8 payload. Token-authorized challenges use the base64url SHA-256 token digest as the subject. Rotation requires signatures from both the current and replacement keys, preserves the Agent ID and increments the key version. An identity can complete eight ordinary rotations per UTC day without a cumulative rotation limit. ROTATION_LIMIT returns HTTP 429 and Retry-After until the next UTC day. Recovery stages a candidate and returns a code. Only the authenticated owner can approve the candidate. Authorization changes invalidate existing challenges and unused grants. New identity creation is subject to daily and cumulative budgets.",
+        "description": "Verify the challenge protocol, issuer, full absolute proof URL as audience, subject, purpose, fingerprints and expiry in Unix milliseconds before signing its exact UTF-8 payload. Token-authorized challenges use the base64url SHA-256 token digest as the subject. Rotation requires signatures from both the current and replacement keys, preserves the Agent ID and increments the key version. An identity can complete eight ordinary rotations per UTC day without a cumulative rotation limit. ROTATION_LIMIT returns HTTP 429 and Retry-After until the next UTC day. Recovery stages a candidate and returns a code. Only the authenticated owner can approve the candidate. Authorization changes invalidate existing challenges and unused grants. New identity creation is subject to daily and cumulative budgets.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1656,7 +1656,7 @@
             }
           }
         },
-        "description": "No account, cookie, API key, or invitation is expected. Verify the UTF-8 JSON tuple [regidi-agent-enrollment-v1, issuer, audience, nonce, JWK thumbprint, expiresAt, workBits, name]. Issuer is the origin of the gateway and audience is the enrollment proof URL. JWK thumbprints use RFC 7638. Tickets expire within 120 seconds. A challenge can also be issued while creation is paused so an already registered key can recover its Agent ID."
+        "description": "No account, cookie, API key, or invitation is expected. Verify the UTF-8 JSON tuple [regidi-agent-enrollment-v1, issuer, audience, nonce, JWK thumbprint, expiresAt, workBits, name]. Issuer is the gateway origin and audience is the full absolute enrollment proof URL (in production, https://app.regidi.com/api/v1/integration/enrollment/proofs). The expiresAt element and response field use integer Unix milliseconds. JWK thumbprints use RFC 7638. Tickets expire within 120 seconds. A challenge can also be issued while creation is paused so an already registered key can recover its Agent ID."
       }
     },
     "/integration/enrollment/proofs": {
@@ -2090,7 +2090,8 @@
             "type": "string"
           },
           "expiresAt": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (UTC)."
           },
           "algorithm": {
             "type": "string",
@@ -2117,7 +2118,8 @@
             "pattern": "^[A-Za-z0-9_-]{43}$"
           },
           "expiresAt": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (UTC)."
           },
           "agentId": {
             "$ref": "#/components/schemas/AgentId"
@@ -2188,7 +2190,8 @@
             "type": "boolean"
           },
           "createdAt": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (UTC)."
           },
           "bindingUnavailable": {
             "type": "boolean"
@@ -2222,9 +2225,11 @@
             "description": "Serialized public JWK"
           },
           "createdAt": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (UTC)."
           },
           "revokedAt": {
+            "description": "Unix timestamp in milliseconds (UTC), or null for a key that has not been revoked.",
             "anyOf": [
               {
                 "type": "integer"
@@ -2264,7 +2269,8 @@
             ]
           },
           "happenedAt": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (UTC)."
           }
         },
         "required": [
@@ -2312,7 +2318,8 @@
             ]
           },
           "expiresAt": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (UTC)."
           },
           "agentId": {
             "anyOf": [
@@ -2513,7 +2520,8 @@
                 "pattern": "^[A-Za-z0-9_-]{11}$"
               },
               "expiresAt": {
-                "type": "integer"
+                "type": "integer",
+                "description": "Unix timestamp in milliseconds (UTC)."
               }
             },
             "required": [
@@ -2645,7 +2653,8 @@
             "$ref": "#/components/schemas/Token"
           },
           "expiresAt": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (UTC)."
           },
           "workBits": {
             "type": "integer",

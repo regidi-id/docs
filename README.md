@@ -114,13 +114,29 @@ Use @auth/core 0.41.3 with AUTH_URL set to your application origin and /api/auth
 - **Can I retry after 429?** Stop and respect the limit. No background retries. On 404 check whether your issuer has enabled the pilot.
 - **What happens after withdrawal?** Live UserInfo fails. End independent sessions yourself. Offline tokens can outlive the grant.
 
+## Application discovery
+
+Start with the integrated application's URL. The [reference application](https://login.regidi.com/) returns a JSON descriptor when requested with `Accept: application/json`. It also advertises the same-origin descriptor with an HTTP `Link` header and an HTML link using `rel="service-desc"` and `type="application/json"`. The reference mounts this descriptor at `/auth/regidi/discovery`. Discover the URL from the application instead of assuming every integration uses that path.
+
+The version 1 descriptor gives the application origin, issuer, client ID, exact callback, scope, OIDC discovery URL, identity contract and application operations. Resolve operation paths against the application origin and identity paths against the OpenAPI server URL on the trusted issuer. Verify the application and issuer before following links or signing. Keep application cookies on the application origin, and send its `Origin` header on same-origin JSON POSTs as described by the client. Use an ordinary HTTP client and a private cookie jar. The callback's HTTP 303 continues navigation. Check the protected resource and confirm its subject to establish success.
+
+## Time units
+
+| Field | Unit |
+| --- | --- |
+| Identity `expiresAt` in replies, initiations and signed challenge tuples, plus `createdAt`, `revokedAt` and `happenedAt` | Integer Unix milliseconds (UTC). Nullable timestamps use JSON null. |
+| JWT `iat`, `exp` and `nbf` when present | JWT NumericDate in Unix seconds (UTC). |
+| OAuth `expires_in`, HTTP `Retry-After` when expressed as a delay, and cookie `Max-Age` | Relative seconds. |
+| SDK `AgentSession.expires`, stored record `expires` and `expiresAtMs` | Integer Unix milliseconds, comparable with `Date.now()`. The SDK converts the verified token `exp` once. |
+| SDK `transactionSeconds` | Relative seconds. |
+
 ## OIDC wire protocol
 
 1. Discover endpoints on the trusted origin. Generate unpredictable state, nonce and verifier for each transaction. Never use personal information. Bind them to the initiating session. GET authorization_endpoint with response_type=code, client_id, exact redirect_uri, scope=openid, state, nonce, code_challenge_method=S256 and code_challenge=base64url(SHA256(verifier)). Add email only for a registered purpose. No repeated parameters.
-2. The browser presents a copyable instruction. For headless use send Accept application/json. Keep resume and state private. Give only the request JWT to the trusted agent. Verify the request signature against JWKS with RS256 and typ regidi-request+jwt. Check issuer, audience agent_login.proof, expiry, intended client, callback and scopes before signing.
+2. The browser presents a copyable instruction. For headless use send Accept application/json. Keep resume and state private. Give only the request JWT to the trusted agent. Verify the request signature against JWKS with RS256 and typ regidi-request+jwt. Require the exact issuer and the full absolute URL in the discovery field `agent_login.proof` as the request JWT audience (`aud`). In production that value is `https://app.regidi.com/agent-login/proof`. Check expiry, intended client, callback and scopes before signing.
 3. Reuse the [identity contract](https://app.regidi.com/integration-agents.json). POST JSON to agent_login.proof with request, agent, version and signature. Sign the UTF-8 bytes of JSON.stringify(["regidi-login-v1",issuer,agent,version,request]) with the current ES256 private key. Encode raw r and s concatenated as unpadded base64url. Never send the private key. link_required uses the existing [link procedure](https://app.regidi.com/integration/guide.md). consent_required asks the owner to review Connected apps on the agent card. ready returns control to the initiator.
 4. Choose Continue or POST JSON {resume,state} to agent_login.finish after confirmation. No polling. Check redirect destination, iss and state before exchanging code. HTTP 409 means no usable authorization yet. Restart on expiry or denial. Stop on 429. For 400 check configuration and create a fresh transaction.
-5. POST application/x-www-form-urlencoded to token_endpoint from the server. Include grant_type=authorization_code, code, client_id, redirect_uri and code_verifier. Browser cross-origin fetch is unsupported. Reject missing or invalid id_token. Validate RS256, kid from jwks_uri, exact iss, aud, exp, nonce, actor_type=agent, level L0 or L1 and nonempty sub. Use (iss, sub) as identity. Never store or log codes or tokens unnecessarily.
+5. POST application/x-www-form-urlencoded to token_endpoint from the server. Include grant_type=authorization_code, code, client_id, redirect_uri and code_verifier. Browser cross-origin fetch is unsupported. Reject missing or invalid id_token. Validate RS256, kid from jwks_uri, exact iss, aud equal to your client ID, exp, nonce, actor_type=agent, level L0 or L1 and nonempty sub. Use (iss, sub) as identity. Never store or log codes or tokens unnecessarily.
 6. GET userinfo_endpoint with Authorization Bearer access_token. Match sub before using any data. Recheck for revocation when needed. Email requires owner consent on each disclosure. email_verified is true only for the authenticated owner's verified address. An alternate address is unverified. Never merge accounts by contact. A 401 requires fresh authorization. Revocation blocks the grant and live token access. Already issued JWTs and independent sessions can survive until expiry. Terminate your own sessions as required.
 
 ## Terminal binding
