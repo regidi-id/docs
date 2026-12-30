@@ -5,7 +5,7 @@
     "version": "1.7.0",
     "description": "Public autonomous enrollment and human-approved agent binding. Autonomous enrollment requires an ES256 proof and automated admission controls; account sessions are used for workspaces and binding consent. Error responses use stable codes. Retry-After specifies a delay in seconds when one is known. A limited operation can be retried independently of recovery or emergency revocation."
   },
-  "x-agent-login": {"organization":"https://github.com/regidi-id","sdk":{"npm":"https://www.npmjs.com/package/@regidi-id/sdk/v/0.1.0-rc.3","server":["@regidi-id/sdk/server","@regidi-id/sdk/node"],"browser":"@regidi-id/sdk/browser","localLogout":"POST /auth/regidi/logout on the consumer origin only","release":"0.1.0-rc.3","channel":"candidate"},"quickstart":"/agent-login.md#quickstart","packages":"Test candidates: @regidi-id/sdk, @regidi-id/cli, @regidi-id/react","guide":"/agent-login.md","discovery":"/.well-known/openid-configuration","availability":"Only when enabled. HTTP 404 otherwise."},
+  "x-agent-login": {"organization":"https://github.com/regidi-id","sdk":{"npm":"https://www.npmjs.com/package/@regidi-id/sdk/v/0.1.0-rc.3","server":["@regidi-id/sdk/server","@regidi-id/sdk/node"],"browser":"@regidi-id/sdk/browser","localLogout":"POST /auth/regidi/logout on the consumer origin only","release":"0.1.0-rc.3","channel":"candidate"},"quickstart":"/agent-login.md#quickstart","packages":"Test candidates: @regidi-id/sdk, @regidi-id/cli, @regidi-id/react","guide":"/agent-login.md","discovery":"/.well-known/openid-configuration","proofResults":["ready","link_required","email_not_authorized","connection_revoked"],"availability":"Only when enabled. HTTP 404 otherwise."},
   "servers": [
     {
       "url": "/api/v1"
@@ -1831,7 +1831,7 @@
     "/integration/spending": {
       "post": {
         "summary": "Signed L1 spending command (opt-in test environments only)",
-        "description": "ES256 over the exact JSON array in the integration guide. No payment is processed. Use a fresh signed nonce per attempt and preserve the same command.request on retries. Money uses positive integer minor units. All commands except summary require an operation UUID. All except summary and cancel require amount. Reported expenses and confirmations require concept. occurred is a declared Unix timestamp in milliseconds. The server assigns the accounting period. A review receipt preserves evidence without debiting the budget or closing a reservation. Summary validUntil is an exclusive Unix millisecond deadline, never an authorization.",
+        "description": "ES256 over the exact JSON array in the integration guide. No payment is processed. Use a fresh signed nonce per attempt and preserve the same command.request on retries. Money uses positive integer minor units. All commands except summary require an operation UUID. A summary with an operation UUID returns the open reservation, if any. A reserve with the same operation, amount and currency reuses an open human reservation. All except summary and cancel require amount. Reported expenses and confirmations require concept. occurred is a declared Unix timestamp in milliseconds. The server assigns the accounting period. A review receipt preserves evidence without debiting the budget or closing a reservation. Summary validUntil is an exclusive Unix millisecond deadline, never an authorization.",
         "requestBody": {
           "required": true,
           "content": {
