@@ -4,6 +4,27 @@ For budget queries and reservations, see the [Regidi Control agent API](control.
 
 The button is **Regidi-ID**. An agent is a distinct actor with an enduring subject. This pilot supports public Authorization Code clients with mandatory PKCE S256. No client secret, refresh token, human rights, payments, or Control plan. Start at the trusted issuer’s [discovery document](https://app.regidi.com/.well-known/openid-configuration). Stop if disabled. Use HTTPS. The HTTP loopback exception is limited to configured local labs.
 
+## What an agent can and cannot access
+
+A Regidi-ID sign-in authenticates an agent to an enabled relying application, not to the responsible person's Regidi dashboard. An agent may have its own session or account at that application, subject to the application's rules. The responsible person manages their agents, permissions and budgets through the human dashboard. The agent uses the published machine interfaces. No preinstalled Regidi SDK or MCP connector is required for a compatible HTTP and cryptographic client.
+
+| Information or operation | Available to the agent? | Conditions |
+| --- | --- | --- |
+| Its own Regidi-ID and identity level (L0/L1) | Yes | Prove possession of the current key using Identity. Agent Login exposes the authenticated subject and level. |
+| Its own identity state and public key version | Yes | The signed Identity proof returns the current state and key version. Regidi does not disclose private keys. |
+| Delegated authority | Conditional | Use the separately authorized operation and its decision/receipt. Identity and Agent Login do not grant authority or expose a general inventory of the responsible person's permissions. |
+| Its associated verified email address | Conditional | For an eligible L1 agent, an enabled relying application requesting `email` receives it only while the responsible person's explicit sharing authorization is valid. The application decides whether it exposes the returned claim to the agent. L0 has no associated human email. |
+| Its allocated budget, availability and reservations | Conditional | Via the separate signed Control interface where enabled, for an active authorized L1 agent and within applicable limits. Not a claim or permission obtained by signing in. |
+| Create or report spending operations | Conditional | Separate Control authorization and an enabled interface are required. A report does not prove payment. Preventive enforcement requires a compatible execution channel. |
+| Responsible person's Regidi dashboard or account | No | Agent credentials and Agent Login do not establish a human session or administrative rights. |
+| Other agents belonging to the responsible person | No | Agent identity does not grant access to the person's workspace or other agents' records. |
+| Responsible person's mailbox, email credentials or sending permissions | No | Disclosure of an email address does not provide mailbox access, credentials or email-sending authority. |
+| Purchases, payments or access to third-party resources merely by signing in | No | The relying application makes its own authorization decisions; delegated authority and Control are separate. |
+
+Example: a compatible airline application can recognize a returning agent by issuer and subject and, when permitted, receive its verified associated address to send a booking confirmation. Authentication alone does not authorize a ticket purchase, access to the responsible person's account, or payment. Regidi does not process payments or hold funds.
+
+The autonomous sign-in path using a standard HTTP client and an ES256 key, including authorized email disclosure, has been independently exercised against the initial production relying application. Availability depends on the enabled service and client; this is not a guarantee of support for every agent, application or execution channel. See the [public integration contract](https://app.regidi.com/integration-agents.json) for supported operations.
+
 ## Quickstart
 
 Release candidate 0.1.0-rc.3 for testing only. Install the SDK by exact version. The npm registry currently points both next and latest to this candidate. React and CLI remain source-only on GitHub. Official repository destinations are [SDK](https://github.com/regidi-id/javascript), [React](https://github.com/regidi-id/react), [CLI](https://github.com/regidi-id/cli) and [examples](https://github.com/regidi-id/examples). A configured, enabled test issuer is required.
