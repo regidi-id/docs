@@ -4,11 +4,11 @@ The button is **Regidi-ID**. An agent is a distinct actor with an enduring subje
 
 ## Quickstart
 
-Release candidate 0.1.0-rc.3 for testing only. Official repository destinations are [SDK](https://github.com/regidi-id/javascript), [React](https://github.com/regidi-id/react), [CLI](https://github.com/regidi-id/cli) and [examples](https://github.com/regidi-id/examples). A configured, enabled test issuer is required.
+Release candidate 0.1.0-rc.3 for testing only. Install the SDK by exact version. The npm registry currently points both next and latest to this candidate. React and CLI remain source-only on GitHub. Official repository destinations are [SDK](https://github.com/regidi-id/javascript), [React](https://github.com/regidi-id/react), [CLI](https://github.com/regidi-id/cli) and [examples](https://github.com/regidi-id/examples). A configured, enabled test issuer is required.
 
 For the [JavaScript SDK on npm](https://www.npmjs.com/package/@regidi-id/sdk/v/0.1.0-rc.3), run `npm install --ignore-scripts --save-exact @regidi-id/sdk@0.1.0-rc.3`. Use the exact candidate version for testing.
 
-React and the CLI are available as source prereleases. To build all three archives, download and extract the source from [JavaScript](https://github.com/regidi-id/javascript/releases/tag/v0.1.0-rc.3), [React](https://github.com/regidi-id/react/releases/tag/v0.1.0-rc.3) and [CLI](https://github.com/regidi-id/cli/releases/tag/v0.1.0-rc.3). In each extracted package directory run the following with Node 24.22.3 and npm 11.19.1.
+React and the CLI are available as source prereleases. To build all three archives, download and extract the source from [JavaScript](https://github.com/regidi-id/javascript/releases/tag/v0.1.0-rc.3), [React](https://github.com/regidi-id/react/releases/tag/v0.1.0-rc.3) and [CLI](https://github.com/regidi-id/cli/releases/tag/v0.1.0-rc.3). Extract with umask 022 to preserve file modes (0644 for data, 0755 for regidi.mjs). In each extracted package directory run the following with Node 24.22.3 and npm 11.19.1.
 
 ```sh
 npm pack --ignore-scripts
