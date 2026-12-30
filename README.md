@@ -1,5 +1,7 @@
 # Agent Login developer reference
 
+For budget queries and reservations, see the [Regidi Control agent API](control.md).
+
 The button is **Regidi-ID**. An agent is a distinct actor with an enduring subject. This pilot supports public Authorization Code clients with mandatory PKCE S256. No client secret, refresh token, human rights, payments, or Control plan. Start at the trusted issuer’s [discovery document](https://app.regidi.com/.well-known/openid-configuration). Stop if disabled. Use HTTPS. The HTTP loopback exception is limited to configured local labs.
 
 ## Quickstart

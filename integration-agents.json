@@ -1831,7 +1831,7 @@
     "/integration/spending": {
       "post": {
         "summary": "Signed L1 spending command (opt-in test environments only)",
-        "description": "ES256 over the exact JSON array in the integration guide. No payment is processed. Use a fresh signed nonce per attempt and preserve the same command.request on retries. Money uses positive integer minor units. All commands except summary require an operation UUID. A summary with an operation UUID returns the open reservation, if any. A reserve with the same operation, amount and currency reuses an open human reservation. All except summary and cancel require amount. Reported expenses and confirmations require concept. occurred is a declared Unix timestamp in milliseconds. The server assigns the accounting period. A review receipt preserves evidence without debiting the budget or closing a reservation. Summary validUntil is an exclusive Unix millisecond deadline, never an authorization.",
+        "description": "ES256 over the exact JSON array in the integration guide. No payment is processed. Use a fresh signed nonce per attempt and preserve the same command.request on retries. Money uses positive integer minor units. All commands except summary require an operation UUID. A summary with an operation UUID returns the current open reservation, if any. If the owner edits a reservation, its operation UUID stays the same. Read the current amount and expiry before use. A reserve with the same operation, amount and currency reuses an open human reservation while budget authorization is valid. An expired individual or enabled shared budget blocks new spending authorizations. Previously recorded facts and uncertain results remain auditable. All except summary and cancel require amount. Reported expenses and confirmations require concept. occurred is a declared Unix timestamp in milliseconds. The server assigns the accounting period. A review receipt preserves evidence without debiting the budget or closing a reservation. Summary validUntil is an exclusive Unix millisecond deadline, never an authorization.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1941,7 +1941,7 @@
         },
         "responses": {
           "200": {
-            "description": "Summary or immutable decision receipt. Inspect outcome before proceeding. A report does not prove payment."
+            "description": "Summary or immutable decision receipt. Inspect outcome before proceeding. Summary authorizationUntil, when present, is the exclusive budget deadline in Unix milliseconds. reservation.expires is the exclusive reservation deadline in Unix milliseconds. An existing reservation can still be visible after its budget stops authorizing spending. A report does not prove payment."
           },
           "400": {
             "description": "Invalid command"
