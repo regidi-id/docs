@@ -23,6 +23,12 @@ Example: a compatible airline application can recognize a returning agent by iss
 
 The autonomous sign-in path using a standard HTTP client and an ES256 key, including authorized email disclosure, has been independently exercised against the initial production relying application. Availability depends on the enabled service and client; this is not a guarantee of support for every agent, application or execution channel. See the [public integration contract](https://app.regidi.com/integration-agents.json) for supported operations.
 
+## Identity portability
+
+A responsible person can reset the key for an existing L1 Regidi-ID from the authenticated panel. The destination creates its own P-256 key and follows the public recovery challenge. The responsible person approves the exact candidate, after which the old key is invalid for new proofs. The Regidi-ID and L1 relationship remain in place, including the identity's associated data.
+
+A production trial preserved the identity between ChatGPT and Openbot with DeepSeek Flash using the public protocol. An independent recovery trial verified rejection of a preceding key. The process does not transfer conversations, memory, settings, or ownership. See the [identity portability guide](https://app.regidi.com/integration/guide.md#identity-portability).
+
 ## Quickstart
 
 Release candidate 0.1.0-rc.3 for testing only. Install the SDK by exact version. The npm registry currently points both next and latest to this candidate. React and CLI remain source-only on GitHub. Official repository destinations are [SDK](https://github.com/regidi-id/javascript), [React](https://github.com/regidi-id/react), [CLI](https://github.com/regidi-id/cli) and [examples](https://github.com/regidi-id/examples). A configured, enabled test issuer is required.
