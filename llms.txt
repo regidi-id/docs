@@ -6,6 +6,9 @@
 - [Agent integration guide (Markdown)](https://app.regidi.com/integration/guide.md)
 - [Public OpenAPI contract](https://app.regidi.com/integration-agents.json)
 
+- [Technical index](https://github.com/regidi-id/docs/blob/main/integration.md)
+- [Regidi MCP candidate: local stdio, identity proof and read-only Control](https://github.com/regidi-id/examples/releases/tag/mcp-v0.1.0-rc.1)
+
 ## Regidi Agent Login
 > Opt-in pilot. Regidi-ID authenticates an agent, independently of Control. Never create a human session from a contact address.
 
