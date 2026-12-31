@@ -31,11 +31,11 @@ A production trial preserved the identity between ChatGPT and Openbot with DeepS
 
 ## Quickstart
 
-Release candidate 0.1.0-rc.3 for testing only. Install the SDK by exact version. The npm registry currently points both next and latest to this candidate. React and CLI remain source-only on GitHub. Official repository destinations are [SDK](https://github.com/regidi-id/javascript), [React](https://github.com/regidi-id/react), [CLI](https://github.com/regidi-id/cli) and [examples](https://github.com/regidi-id/examples). A configured, enabled test issuer is required.
+SDK and CLI 0.1.0-rc.3 and React 0.1.0-rc.5 are release candidates for testing. Install the SDK by exact version. The npm registry currently points both next and latest to this candidate. React and CLI remain source-only on GitHub. Official repository destinations are [SDK](https://github.com/regidi-id/javascript), [React](https://github.com/regidi-id/react), [CLI](https://github.com/regidi-id/cli) and [examples](https://github.com/regidi-id/examples). A configured, enabled test issuer is required.
 
 For the [JavaScript SDK on npm](https://www.npmjs.com/package/@regidi-id/sdk/v/0.1.0-rc.3), run `npm install --ignore-scripts --save-exact @regidi-id/sdk@0.1.0-rc.3`. Use the exact candidate version for testing.
 
-React and the CLI are available as source prereleases. To build all three archives, download and extract the source from [JavaScript](https://github.com/regidi-id/javascript/releases/tag/v0.1.0-rc.3), [React](https://github.com/regidi-id/react/releases/tag/v0.1.0-rc.3) and [CLI](https://github.com/regidi-id/cli/releases/tag/v0.1.0-rc.3). Extract with umask 022 to preserve file modes (0644 for data, 0755 for regidi.mjs). In each extracted package directory run the following with Node 24.22.3 and npm 11.19.1.
+React and the CLI are available as source prereleases. To build all three archives, download and extract the source from [JavaScript](https://github.com/regidi-id/javascript/releases/tag/v0.1.0-rc.3), [React](https://github.com/regidi-id/react/releases/tag/v0.1.0-rc.5) and [CLI](https://github.com/regidi-id/cli/releases/tag/v0.1.0-rc.3). Extract with umask 022 to preserve file modes (0644 for data, 0755 for regidi.mjs). In each extracted package directory run the following with Node 24.22.3 and npm 11.19.1.
 
 ```sh
 npm pack --ignore-scripts
@@ -45,7 +45,7 @@ sha512sum -c SHA512SUMS
 Stop on any mismatch. Copy only the three verified .tgz files to an empty directory. In your Git project replace the archive path below with that directory.
 
 ```sh
-npm install --ignore-scripts /path/to/archives/regidi-id-*-0.1.0-rc.3.tgz
+npm install --ignore-scripts /path/to/archives/regidi-id-sdk-0.1.0-rc.3.tgz /path/to/archives/regidi-id-react-0.1.0-rc.5.tgz /path/to/archives/regidi-id-cli-0.1.0-rc.3.tgz
 ```
 
 Choose one integration path.

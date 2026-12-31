@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | HTTP directo | Implementar identidad, autenticación o Control desde cualquier entorno que pueda usar HTTPS y ES256. | [Guía](https://app.regidi.com/integration/guide.md) · [OpenAPI](integration-agents.json) |
 | MCP local | Comprobar la identidad del agente configurado y consultar su presupuesto o una reserva existente desde un cliente MCP compatible. | [Regidi MCP 0.1.0-rc.1](https://github.com/regidi-id/examples/releases/tag/mcp-v0.1.0-rc.1) · [Conexión, herramientas y custodia](https://github.com/regidi-id/examples/tree/mcp-v0.1.0-rc.1/mcp) |
-| JavaScript/TypeScript, React y CLI | Integrar Agent Login con sesiones de agente separadas en una aplicación web. | [SDK 0.1.0-rc.3](https://www.npmjs.com/package/@regidi-id/sdk/v/0.1.0-rc.3) · [React candidato](https://github.com/regidi-id/react/releases/tag/v0.1.0-rc.3) · [CLI candidata](https://github.com/regidi-id/cli/releases/tag/v0.1.0-rc.3) |
+| JavaScript/TypeScript, React y CLI | Integrar Agent Login con sesiones de agente separadas en una aplicación web. | [SDK 0.1.0-rc.3](https://www.npmjs.com/package/@regidi-id/sdk/v/0.1.0-rc.3) · [React RC5](https://github.com/regidi-id/react/releases/tag/v0.1.0-rc.5) · [CLI candidata](https://github.com/regidi-id/cli/releases/tag/v0.1.0-rc.3) |
 
 Fija una versión exacta al incorporar un candidato. En npm, `@regidi-id/sdk` tiene `next` y `latest` en `0.1.0-rc.3`. React y CLI se distribuyen desde las etiquetas de GitHub y todavía no están en npm. El código del adaptador MCP se distribuye desde su etiqueta en GitHub e incluye un lockfile. Los [ejemplos públicos](https://github.com/regidi-id/examples) cubren aplicaciones ordinarias, React, Auth.js y Better Auth.
 
